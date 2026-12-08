@@ -4,9 +4,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.evides.R
 import com.example.evides.domain.model.Evidence
+import com.example.evides.domain.model.EvidenceType
 import com.example.evides.util.ImageUtils
 
 class EvidenceGridAdapter(private var evidences: List<Evidence>,
@@ -36,10 +38,11 @@ class EvidenceGridAdapter(private var evidences: List<Evidence>,
 class EvidenceGridViewHolder(view: View) : RecyclerView.ViewHolder(view) {
     val imagePhoto = view.findViewById<ImageView>(R.id.imagePhoto)
     val imageType = view.findViewById<ImageView>(R.id.imageType)
+    val cardBadge = view.findViewById<View>(R.id.cardDuration)
+    val textBadge = view.findViewById<TextView>(R.id.textDuration)
 
     fun bind(evidence: Evidence, itemClickListener: OnEvidenceClickListener) {
-        val bitmap = if (evidence.uri.isBlank()) null
-        else ImageUtils.loadPhoto(evidence.uri, 600)
+        val bitmap = ImageUtils.loadEvidenceImage(evidence, 600)
         if (bitmap != null) {
             imagePhoto.setImageBitmap(bitmap)
             imagePhoto.visibility = View.VISIBLE
@@ -47,6 +50,12 @@ class EvidenceGridViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         } else {
             imagePhoto.visibility = View.GONE
             imageType.visibility = View.VISIBLE
+        }
+        if (evidence.type == EvidenceType.VIDEO) {
+            textBadge.text = itemView.context.getString(R.string.folder_option_video)
+            cardBadge.visibility = View.VISIBLE
+        } else {
+            cardBadge.visibility = View.GONE
         }
         itemView.setOnClickListener {
             itemClickListener.onEvidenceClick(evidence)

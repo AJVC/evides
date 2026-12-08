@@ -43,8 +43,9 @@ class EvidenceViewHolder(view: View) : RecyclerView.ViewHolder(view) {
     fun bind(evidence: Evidence, itemClickListener: OnEvidenceClickListener) {
         tvNote.text = evidence.note
         tvDetail.text = itemView.context.getString(R.string.crud_item_detail, evidence.id)
-        if (evidence.uri.isNotBlank()) {
-            imgThumb.setImageBitmap(ImageUtils.loadPhoto(evidence.uri, 200))
+        val bitmap = ImageUtils.loadEvidenceImage(evidence, 200)
+        if (bitmap != null) {
+            imgThumb.setImageBitmap(bitmap)
             imgThumb.visibility = View.VISIBLE
         } else {
             imgThumb.visibility = View.GONE

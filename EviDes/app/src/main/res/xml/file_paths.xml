@@ -3,4 +3,7 @@
     <files-path
         name="evidence_photos"
         path="photos/" />
+    <files-path
+        name="evidence_videos"
+        path="videos/" />
 </paths>

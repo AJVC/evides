@@ -1,5 +1,6 @@
 package com.example.evides.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -106,6 +107,10 @@ class EvidenceCrudActivity : AppCompatActivity(), OnEvidenceClickListener {
             }
         })
 
+        imagePreview.setOnClickListener(View.OnClickListener { view ->
+            playSelectedVideo()
+        })
+
         buttonBack.setOnClickListener(View.OnClickListener { view ->
             finish()
         })
@@ -127,7 +132,13 @@ class EvidenceCrudActivity : AppCompatActivity(), OnEvidenceClickListener {
                 Toast.makeText(this, getString(R.string.crud_msg_select_first),
                     Toast.LENGTH_LONG).show()
             } else {
-                openCamera()
+                val current = EvidenceCrudViewModel.getEvidenceById(selectedId)
+                if (current != null && current.type == EvidenceType.VIDEO) {
+                    Toast.makeText(this, getString(R.string.crud_msg_photo_only),
+                        Toast.LENGTH_LONG).show()
+                } else {
+                    openCamera()
+                }
             }
         })
     }
@@ -141,13 +152,31 @@ class EvidenceCrudActivity : AppCompatActivity(), OnEvidenceClickListener {
     }
 
     private fun showPreview(evidence: Evidence) {
-        val bitmap = if (evidence.uri.isBlank()) null
-        else ImageUtils.loadPhoto(evidence.uri, 1200)
+        val bitmap = ImageUtils.loadEvidenceImage(evidence, 1200)
         if (bitmap != null) {
             imagePreview.setImageBitmap(bitmap)
             imagePreview.visibility = View.VISIBLE
         } else {
             imagePreview.visibility = View.GONE
+        }
+    }
+
+    private fun playSelectedVideo() {
+        val current = EvidenceCrudViewModel.getEvidenceById(selectedId) ?: return
+        if (current.type != EvidenceType.VIDEO || current.uri.isBlank()) return
+        try {
+            val uri = FileProvider.getUriForFile(
+                this,
+                packageName + ".fileprovider",
+                File(current.uri)
+            )
+            val intent = Intent(Intent.ACTION_VIEW)
+            intent.setDataAndType(uri, "video/mp4")
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, getString(R.string.crud_msg_no_player),
+                Toast.LENGTH_LONG).show()
         }
     }
 

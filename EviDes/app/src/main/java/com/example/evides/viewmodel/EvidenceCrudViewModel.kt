@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.example.evides.data.room.RoomEvidenceRepository
 import com.example.evides.domain.model.CiFolder
 import com.example.evides.domain.model.Evidence
+import com.example.evides.domain.model.EvidenceType
 import com.example.evides.domain.repository.EvidenceRepository
 
 class EvidenceCrudViewModel : ViewModel() {
@@ -30,6 +31,10 @@ class EvidenceCrudViewModel : ViewModel() {
         }
         fun getEvidencesByCi(ci: String): List<Evidence> {
             return repository.getEvidences(ci)
+        }
+
+        fun getEvidencesByCiAndType(ci: String, type: EvidenceType?): List<Evidence> {
+            return repository.getEvidences(ci, type)
         }
 
         fun saveEvidence(evidence: Evidence): Evidence {
