@@ -15,6 +15,8 @@
     <string name="home_hint">Si el CI ya existe, se abre su carpeta. Si no, se crea una nueva.</string>
     <string name="home_ci_prefix">CI-</string>
     <string name="home_number_placeholder">10482</string>
+    <string name="home_dialog_create_question">¿Crear la carpeta CI-%1$s?</string>
+    <string name="home_msg_exists">CI-%1$s ya existe. ¿Abrir su carpeta?</string>
 
     <!-- Dialogs -->
     <string name="dialog_exists_title">Este CI ya existe</string>
@@ -28,7 +30,6 @@
     <string name="filter_all">Todos</string>
     <string name="filter_photos">Fotos</string>
     <string name="filter_videos">Videos</string>
-    <string name="folder_evidence_count">%1$d evidencias</string>
     <string name="folder_add">Agregar</string>
     <string name="folder_selected_count">Seleccionadas: %1$d</string>
     <string name="folder_back">Volver</string>
@@ -37,6 +38,13 @@
     <string name="evidence_video">Video</string>
     <string name="evidence_selected">Seleccionada</string>
     <string name="selection_clear">Cancelar selección</string>
+    <string name="folder_add_soon">La captura de fotos y videos llegará en la próxima entrega.</string>
+    <string name="folder_photo_saved">Foto guardada</string>
+    <string name="folder_camera_error">No se pudo abrir la cámara</string>
+    <string name="folder_evidence_count">%1$d evidencias</string>
+    <string name="folder_option_photo">Foto</string>
+    <string name="folder_option_video">Video</string>
+    <string name="folder_video_saved">Video guardado</string>
 
     <!-- Add evidence sheet -->
     <string name="add_title">Agregar evidencia</string>
@@ -61,4 +69,30 @@
     <string name="toast_error_deleting">Error al eliminar la evidencia</string>
     <string name="toast_no_evidence">No se encontraron evidencias</string>
     <string name="toast_permission_denied">Permiso denegado</string>
+
+    <!-- CRUD screen -->
+    <string name="crud_label_id">Id</string>
+    <string name="crud_label_ci">Número de CI</string>
+    <string name="crud_label_note">Nota</string>
+    <string name="crud_menu_save">Guardar</string>
+    <string name="crud_menu_delete">Eliminar</string>
+    <string name="crud_menu_cancel">Cancelar</string>
+    <string name="crud_dialog_update_question">¿Desea guardar los cambios?</string>
+    <string name="crud_dialog_delete_question">¿Desea eliminar esta evidencia?</string>
+    <string name="crud_yes">Sí</string>
+    <string name="crud_no">No</string>
+    <string name="crud_msg_not_found">La evidencia no existe.</string>
+    <string name="crud_msg_incomplete">Complete la nota.</string>
+    <string name="crud_msg_saved">La evidencia se creó con éxito.</string>
+    <string name="crud_msg_updated">La evidencia se actualizó con éxito.</string>
+    <string name="crud_msg_deleted">La evidencia se eliminó con éxito.</string>
+    <string name="crud_title">Gestión de evidencias</string>
+    <string name="crud_search_hint">Buscar en las notas</string>
+    <string name="crud_item_detail">Evidencia #%1$d</string>
+    <string name="crud_menu_photo">Tomar foto</string>
+    <string name="crud_msg_select_first">Selecciona una evidencia primero</string>
+    <string name="crud_dialog_replace_question">¿Reemplazar la foto actual por la nueva?</string>
+    <string name="crud_msg_photo_replaced">Foto reemplazada</string>
+    <string name="crud_msg_photo_only">Solo se pueden reemplazar fotos</string>
+    <string name="crud_msg_no_player">No hay una app para reproducir el video</string>
 </resources>
