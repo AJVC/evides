@@ -49,6 +49,7 @@ class EvidenceCrudActivity : AppCompatActivity(), OnEvidenceClickListener {
         val buttonCancel = findViewById<ImageButton>(R.id.buttonCancel)
         val recycler = findViewById<RecyclerView>(R.id.rvEvidences_Crud)
 
+        EvidenceCrudViewModel.init(applicationContext)
         folderCi = intent.getStringExtra(EXTRA_CI_NUMBER) ?: ""
         textTitle.text = "CI-" + folderCi
 

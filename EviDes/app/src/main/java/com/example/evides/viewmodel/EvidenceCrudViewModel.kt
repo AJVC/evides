@@ -1,16 +1,28 @@
 package com.example.evides.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
-import com.example.evides.data.memory.MemoryDataRepository
+import com.example.evides.data.room.RoomEvidenceRepository
+import com.example.evides.domain.model.CiFolder
 import com.example.evides.domain.model.Evidence
 import com.example.evides.domain.repository.EvidenceRepository
 
 class EvidenceCrudViewModel : ViewModel() {
     companion object {
-        private var repository: EvidenceRepository
+        private lateinit var repository: EvidenceRepository
 
-        init {
-            repository = MemoryDataRepository()
+        fun init(context: Context) {
+            if (!::repository.isInitialized) {
+                repository = RoomEvidenceRepository(context)
+            }
+        }
+
+        fun getFolder(number: String): CiFolder? {
+            return repository.getFolder(number)
+        }
+
+        fun createFolder(number: String): CiFolder {
+            return repository.createFolder(number)
         }
 
         fun getEvidenceById(id: Long): Evidence? {

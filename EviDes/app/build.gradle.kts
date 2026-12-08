@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp) // NUEVO: activa el generador de código de Room
 }
 
 android {
@@ -49,6 +50,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.material)
+    implementation(libs.androidx.room.runtime) // NUEVO: Room
+    implementation(libs.androidx.room.ktx) // NUEVO: ayudas de Room para Kotlin
+    ksp(libs.androidx.room.compiler) // NUEVO: genera el código de Room al compilar
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
