@@ -38,17 +38,6 @@ Allen Vargas Cousin (proyecto individual)
 - Filtro por fecha.
 - Envío automático a una unidad compartida (FSx) para almacenamiento a largo plazo.
 
-PEGAR_AQUI_LA_SECCION_MOCKUPS
-
-## Visión a futuro (tentativa)
-
-En una versión posterior, las evidencias se enviarían automáticamente a una unidad compartida (FSx), con una carpeta por CI, cuando el curso avance a ese nivel.
-
-## Avance semanal
-
-- Semana 1: definición de la idea, mockups de las 6 pantallas y protección de la rama main.
-- Semana 6: CRUD de evidencias con base de datos Room, captura de fotos y videos, filtros por tipo, búsqueda en vivo y video de demostración.
-
 ## Mockups
 
 Diseñados con Material Design 3 para Android (Android Studio). Los CI y las evidencias que se muestran son datos de ejemplo.
@@ -60,3 +49,14 @@ Diseñados con Material Design 3 para Android (Android Studio). Los CI y las evi
 | 4. Agregar evidencia | 5. Mapa | 6. Confirmar eliminar |
 |---|---|---|
 | <img src="mockups/4Agregarevidencia.png" width="220"> | <img src="mockups/5Mapadeevidencias.png" width="220"> | <img src="mockups/6Confirmareliminar.png" width="220"> |
+
+## Visión a futuro (tentativa)
+
+En una versión posterior, las evidencias se enviarían automáticamente a una unidad compartida (FSx), con una carpeta por CI, cuando el curso avance a ese nivel.
+
+## Avance semanal
+
+- Semana 1: definición de la idea, mockups de las 6 pantallas y protección de la rama main.
+- Semana 6: CRUD de evidencias con base de datos Room, captura de fotos y videos, filtros por tipo, búsqueda en vivo y video de demostración.
+
+
