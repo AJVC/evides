@@ -30,7 +30,6 @@
     <string name="filter_all">Todos</string>
     <string name="filter_photos">Fotos</string>
     <string name="filter_videos">Videos</string>
-    <string name="folder_evidence_count">%1$d evidencias</string>
     <string name="folder_add">Agregar</string>
     <string name="folder_selected_count">Seleccionadas: %1$d</string>
     <string name="folder_back">Volver</string>
@@ -40,6 +39,9 @@
     <string name="evidence_selected">Seleccionada</string>
     <string name="selection_clear">Cancelar selección</string>
     <string name="folder_add_soon">La captura de fotos y videos llegará en la próxima entrega.</string>
+    <string name="folder_photo_saved">Foto guardada</string>
+    <string name="folder_camera_error">No se pudo abrir la cámara</string>
+    <string name="folder_evidence_count">%1$d evidencias</string>
 
     <!-- Add evidence sheet -->
     <string name="add_title">Agregar evidencia</string>
@@ -84,4 +86,8 @@
     <string name="crud_title">Gestión de evidencias</string>
     <string name="crud_search_hint">Buscar en las notas</string>
     <string name="crud_item_detail">Evidencia #%1$d</string>
+    <string name="crud_menu_photo">Tomar foto</string>
+    <string name="crud_msg_select_first">Selecciona una evidencia primero</string>
+    <string name="crud_dialog_replace_question">¿Reemplazar la foto actual por la nueva?</string>
+    <string name="crud_msg_photo_replaced">Foto reemplazada</string>
 </resources>

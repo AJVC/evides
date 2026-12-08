@@ -3,10 +3,12 @@ package com.example.evides.ui
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.evides.R
 import com.example.evides.domain.model.Evidence
+import com.example.evides.util.ImageUtils
 
 class EvidenceCrudAdapter(private var evidences: List<Evidence>,
                           val itemClickListener: OnEvidenceClickListener) :
@@ -36,10 +38,17 @@ class EvidenceCrudAdapter(private var evidences: List<Evidence>,
 class EvidenceViewHolder(view: View) : RecyclerView.ViewHolder(view) {
     val tvNote = view.findViewById<TextView>(R.id.txtNote_Item)
     val tvDetail = view.findViewById<TextView>(R.id.txtDetail_Item)
+    val imgThumb = view.findViewById<ImageView>(R.id.imgThumb_Item)
 
     fun bind(evidence: Evidence, itemClickListener: OnEvidenceClickListener) {
         tvNote.text = evidence.note
         tvDetail.text = itemView.context.getString(R.string.crud_item_detail, evidence.id)
+        if (evidence.uri.isNotBlank()) {
+            imgThumb.setImageBitmap(ImageUtils.loadPhoto(evidence.uri, 200))
+            imgThumb.visibility = View.VISIBLE
+        } else {
+            imgThumb.visibility = View.GONE
+        }
         itemView.setOnClickListener {
             itemClickListener.onEvidenceClick(evidence)
         }

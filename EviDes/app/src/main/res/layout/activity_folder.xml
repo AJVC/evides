@@ -45,7 +45,7 @@
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/crud_title"
-                android:src="@android:drawable/ic_menu_edit"
+                android:src="@drawable/ic_note"
                 app:tint="@color/evides_on_surface" />
 
             <ImageButton
